@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 10,000 Days, Emily ✨</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════ -->
+  <section id="hero" class="section hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">August 25, 2026</p>
+      <h1 class="hero-title">Happy 10,000 Days,</h1>
+      <h1 class="hero-name">Emily</h1>
+      <p class="hero-subtitle">Ten thousand days of you.</p>
+      <a href="#stats" class="hero-cta">Explore every day ↓</a>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">
+      <span class="scroll-dot"></span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       STATS STRIP
+  ═══════════════════════════════════════════ -->
+  <section id="stats" class="section stats-section">
+    <div class="stats-container">
+      <div class="stat">
+        <span class="stat-number">10,000</span>
+        <span class="stat-label">days</span>
+      </div>
+      <div class="stat-divider" aria-hidden="true">·</div>
+      <div class="stat">
+        <span class="stat-number">27</span>
+        <span class="stat-label">years</span>
+      </div>
+      <div class="stat-divider" aria-hidden="true">·</div>
+      <div class="stat">
+        <span class="stat-number">1,428</span>
+        <span class="stat-label">weeks</span>
+      </div>
+      <div class="stat-divider" aria-hidden="true">·</div>
+      <div class="stat">
+        <span class="stat-number">240,000</span>
+        <span class="stat-label">hours</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       DOT GRID
+  ═══════════════════════════════════════════ -->
+  <section id="grid" class="section grid-section">
+    <div class="section-header">
+      <h2 class="section-title">Every Single Day</h2>
+      <p class="section-subtitle">
+        Each dot is one day of your life.<br />
+        The glowing ones are moments that matter.
+      </p>
+    </div>
+
+    <div class="canvas-wrapper">
+      <canvas
+        id="dotGrid"
+        aria-label="An interactive grid of 10,000 dots, each representing one day of Emily's life. Glowing dots mark special milestones."
+      ></canvas>
+      <p class="canvas-hint" id="canvasHint">Tap a glowing dot to see what happened that day.</p>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item">
+        <span class="legend-dot legend-dot--default"></span>
+        <span class="legend-label">A day lived</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot legend-dot--milestone"></span>
+        <span class="legend-label">A milestone</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot legend-dot--birthday"></span>
+        <span class="legend-label">Birthday</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot legend-dot--special"></span>
+        <span class="legend-label">Day 10,000</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer id="footer" class="section footer">
+    <div class="footer-content">
+      <p class="footer-heart">♡</p>
+      <p class="footer-message">With all my love, Adhish</p>
+      <p class="footer-date">August 25, 2026</p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       TOOLTIP OVERLAY (positioned by JS)
+  ═══════════════════════════════════════════ -->
+  <div id="tooltip" class="tooltip" role="tooltip" aria-hidden="true">
+    <span class="tooltip-icon" id="tooltipIcon"></span>
+    <div class="tooltip-body">
+      <span class="tooltip-label" id="tooltipLabel"></span>
+      <span class="tooltip-day"   id="tooltipDay"></span>
+      <span class="tooltip-date"  id="tooltipDate"></span>
+    </div>
+  </div>
+
+  <script src="js/milestones.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
