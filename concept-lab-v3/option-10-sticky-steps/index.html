@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V3-10 Sticky Steps</title><link rel="stylesheet" href="../shared-v3.css"><style>body{background:#07090d}.layout{display:grid;grid-template-columns:1fr 1fr}.sticky{position:sticky;top:0;height:100vh;display:grid;align-content:center;padding:0 8vw;border-right:1px solid rgba(170,196,248,.18)}.sticky h1{font-size:clamp(2rem,6.8vw,4.8rem);margin:.45rem 0}.sticky p{color:#bfd0f2}.steps .v-panel{min-height:82vh;border-bottom:1px dashed rgba(170,196,248,.14)}.steps .card{max-width:540px}a{color:#a8ddff}</style></head><body>
+<div id="universe"><div id="world"><svg id="pathSvg" viewBox="0 0 2400 1600"><path id="pathLine" fill="none" stroke="rgba(154,205,255,.33)" stroke-width="18"/><path id="pathLine2" fill="none" stroke="rgba(230,245,255,.64)" stroke-width="6"/></svg></div></div>
+<div class="overlay layout">
+  <section class="sticky"><div><small>Option 10 / Sticky Step Zoom</small><h1>Scroll Steps, Move Camera</h1><p>The left side stays fixed while each step on the right dynamically zooms the 10,000-day field.</p><p><a href="../index.html">← Back</a></p></div></section>
+  <main class="steps">
+    <section class="v-panel" data-focus-day="1" data-zoom="1.04"><div class="card"><h2>Birthday</h2><p>Entry point.</p></div></section>
+    <section class="v-panel" data-focus-day="3652" data-zoom="1.15"><div class="card"><h2>10th Birthday</h2><p>Early progression.</p></div></section>
+    <section class="v-panel" data-focus-day="6576" data-zoom="1.28"><div class="card"><h2>18th Birthday</h2><p>Major transition.</p></div></section>
+    <section class="v-panel" data-focus-day="9639" data-zoom="1.42"><div class="card"><h2>We First Met</h2><p>Arc shift.</p></div></section>
+    <section class="v-panel" data-focus-day="9688" data-zoom="1.5"><div class="card"><h2>First Kiss</h2><p>Emotional apex.</p></div></section>
+    <section class="v-panel" data-focus-day="10000" data-zoom="1.64"><div class="card"><h2>Day 10,000</h2><p>Convergence.</p></div></section>
+  </main>
+</div>
+<aside id="milestoneDock" class="milestone-dock"></aside><div class="legend-mini">Sticky Narrative + Progressive Zoom</div><div id="tip" class="tip"></div>
+<script src="../milestones-demo.js"></script><script>window.V3_CFG={layout:'river',initialDay:1,zoom:1.04};</script><script src="../shared-v3.js"></script></body></html>

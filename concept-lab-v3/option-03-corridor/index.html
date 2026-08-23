@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>V3 Option 03 — Chrono Corridor</title>
+  <style>
+    body{margin:0;background:#09090f;color:#f0f2ff;font-family:Inter,system-ui;overflow-x:hidden}
+    canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1}
+    .hero{min-height:100vh;display:grid;align-content:center;padding:0 8vw}
+    .hero h1{margin:.4rem 0;font-size:clamp(2rem,7vw,5rem);line-height:.9}
+    .hero p{max-width:60ch;color:#bfc6e0}
+    .timeline{display:flex;gap:12px;overflow-x:auto;padding:14px 8vw 30px;scroll-snap-type:x mandatory}
+    .event{flex:0 0 320px;scroll-snap-align:center;border:1px solid rgba(170,180,220,.25);background:rgba(14,16,30,.72);padding:14px;border-radius:12px;cursor:pointer}
+    .event.active{border-color:#a8bfff;box-shadow:0 0 0 1px rgba(168,191,255,.4) inset}
+    .event h4{margin:.4rem 0 .2rem}.event p{margin:0;color:#b9c3e5}
+    .foot{padding:16px 8vw 60px;color:#aeb8da} a{color:#b5ceff}
+  </style>
+</head>
+<body>
+<canvas id="corridor"></canvas>
+<section class="hero"><div><small>OPTION 03 / CHRONO CORRIDOR</small><h1>Walk Through Time</h1><p>The entire page is a moving corridor of 10,000 day-lights. Click milestone cards to shift the corridor lens to that day and reframe the whole space.</p></div></section>
+<section id="timeline" class="timeline"></section>
+<p class="foot"><a href="../index.html">← Back to Concept Lab V3</a></p>
+<script src="../milestones-demo.js"></script>
+<script>
+const c=document.getElementById('corridor'),x=c.getContext('2d'),dpr=window.devicePixelRatio||1,track=document.getElementById('timeline');
+function rs(){c.width=innerWidth*dpr;c.height=innerHeight*dpr;x.setTransform(dpr,0,0,dpr,0,0)}rs();addEventListener('resize',rs);
+const M=DEMO_MILESTONES;let targetDay=10000,phase=0;track.innerHTML=M.map(m=>`<article class="event" data-day="${m.day}"><div>${m.icon}</div><h4>${m.label}</h4><p>Day ${m.day.toLocaleString()} · ${m.date}</p></article>`).join('');
+const cards=[...document.querySelectorAll('.event')];function activate(day){targetDay=day;cards.forEach(c=>c.classList.toggle('active',Number(c.dataset.day)===day))}
+cards.forEach(c=>c.onclick=()=>activate(Number(c.dataset.day)));activate(10000);
+function draw(){phase+=.022;x.clearRect(0,0,innerWidth,innerHeight);const p=(targetDay-1)/9999;const depth=120+Math.sin(phase)*10;
+for(let i=1;i<90;i++){const z=i/90;const w=innerWidth*(.95-z*.83),h=innerHeight*(.9-z*.78),cx=innerWidth/2,cy=innerHeight/2+Math.sin(phase+z*8)*10;x.strokeStyle=`rgba(${80+z*120|0},${95+z*120|0},${140+z*90|0},${.08+z*.35})`;x.lineWidth=1; x.strokeRect(cx-w/2,cy-h/2,w,h);}
+for(let d=1;d<=1e4;d+=28){const t=(d-1)/9999;const lane=((Math.sin(t*40)+1)/2*5)|0;const z=Math.abs(t-p);const scale=Math.max(.08,1-z*2.8);const y=innerHeight*.18+lane*(innerHeight*.12)+Math.sin(t*80+phase)*4;const sx=innerWidth*.5+(t-p)*depth*8;const a=Math.max(0,.9-z*3);if(a<=0)continue;x.fillStyle=`rgba(160,190,255,${a*.22})`;x.fillRect(sx,y,2*scale,8*scale)}
+for(const m of M){const t=(m.day-1)/9999,z=Math.abs(t-p),scale=Math.max(.2,1-z*2.4);const sx=innerWidth*.5+(t-p)*depth*8,sy=innerHeight*.5+Math.sin(t*24+phase)*110*scale;const col=m.day===1?'#f0b8d0':m.day===10000?'#ffd164':'#a9bfff';x.fillStyle=col;x.beginPath();x.arc(sx,sy,5*scale,0,7);x.fill();}
+requestAnimationFrame(draw)}draw();
+</script>
+</body></html>

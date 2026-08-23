@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V3-14 Panorama Strips</title><link rel="stylesheet" href="../shared-v3.css"><style>body{background:#090b09}.shell{display:grid;grid-template-rows:auto 1fr;min-height:100vh}.head{padding:6vh 6vw 2vh}.head h1{font-size:clamp(2rem,6vw,4.6rem);margin:.35rem 0}.strips{display:grid;grid-auto-flow:column;grid-auto-columns:74vw;overflow-x:auto;gap:4vw;padding:5vh 6vw 14vh;scroll-snap-type:x mandatory}.strip{scroll-snap-align:center;border:1px solid rgba(173,237,165,.2);background:rgba(12,22,12,.7);border-radius:14px;padding:22px;display:grid;align-content:center;min-height:68vh}.strip h2{margin:0 0 .5rem;font-size:clamp(1.4rem,4vw,2.4rem)}.strip p{margin:0;color:#c7e4c7}a{color:#a8ef9b}</style></head><body>
+<div id="universe"><div id="world"><svg id="pathSvg" viewBox="0 0 2400 1600"><path id="pathLine" fill="none" stroke="rgba(149,220,150,.28)" stroke-width="18"/><path id="pathLine2" fill="none" stroke="rgba(224,252,219,.58)" stroke-width="6"/></svg></div></div>
+<div class="overlay shell">
+  <header class="head" data-focus-day="1" data-zoom="1.03"><small>Option 14 / Panorama Strips</small><h1>Panoramic Life Strips</h1><p>Horizontal strip panorama, each strip centers a milestone and shifts camera depth.</p></header>
+  <main class="strips">
+    <article class="strip" data-focus-day="3652" data-zoom="1.12"><h2>10th Birthday</h2><p>First panoramic panel.</p></article>
+    <article class="strip" data-focus-day="6576" data-zoom="1.26"><h2>18th Birthday</h2><p>New horizon panel.</p></article>
+    <article class="strip" data-focus-day="9639" data-zoom="1.42"><h2>We First Met</h2><p>Intersection panel.</p></article>
+    <article class="strip" data-focus-day="9675" data-zoom="1.5"><h2>Our First Date</h2><p>Close-range panel.</p></article>
+    <article class="strip" data-focus-day="10000" data-zoom="1.64"><h2>Day 10,000</h2><p>Final panoramic panel.<br><a href="../index.html">← Back</a></p></article>
+  </main>
+</div>
+<aside id="milestoneDock" class="milestone-dock"></aside><div class="legend-mini">Panorama Strips (Horizontal)</div><div id="tip" class="tip"></div>
+<script src="../milestones-demo.js"></script><script>window.V3_CFG={layout:'helix',initialDay:1,zoom:1.03};</script><script src="../shared-v3.js"></script></body></html>

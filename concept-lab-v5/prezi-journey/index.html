@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>V5 — Chrono Prezi Journey</title>
+  <style>
+    :root{color-scheme:dark}
+    *{box-sizing:border-box}
+    body{margin:0;overflow:hidden;background:#05070d;color:#edf1ff;font-family:Inter,system-ui}
+    .back{position:fixed;top:14px;left:14px;z-index:30;padding:8px 12px;border-radius:999px;border:1px solid rgba(172,190,255,.45);background:rgba(9,14,26,.74);text-decoration:none;color:#edf1ff}
+    .hud{position:fixed;right:16px;top:16px;z-index:30;display:flex;gap:8px}
+    .dot{width:10px;height:10px;border-radius:50%;border:1px solid rgba(190,206,255,.7);background:transparent;cursor:pointer}
+    .dot.active{background:#bdd0ff}
+    #viewport{position:fixed;inset:0;overflow:hidden}
+    #camera{position:absolute;left:50%;top:50%;transform-origin:50% 50%}
+    #world{position:relative;width:3600px;height:2600px;transform:translate(-1800px,-1300px)}
+    .pane{position:absolute;width:760px;min-height:460px;border:1px solid rgba(190,204,255,.25);border-radius:18px;padding:22px;background:rgba(10,15,30,.62);backdrop-filter:blur(8px)}
+    .pane h2{margin:.2rem 0 .5rem;font-size:clamp(1.6rem,3vw,2.5rem)}
+    .pane p{margin:0;color:#c6d0ed;line-height:1.6}
+    .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9cb0e5}
+    #bgCanvas{position:fixed;inset:0;z-index:0}
+    .beadline{position:absolute;left:50%;top:0;bottom:0;width:3px;background:rgba(221,177,255,.35)}
+    .bead{position:absolute;left:50%;width:18px;height:18px;border-radius:50%;background:#e0b6ff;transform:translateX(-50%)}
+    .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:14px}
+    .tile{height:68px;border-radius:8px;background:rgba(174,198,255,.25)}
+    .clay{position:absolute;border-radius:58% 42% 50% 50%/45% 55% 45% 55%;filter:blur(1px)}
+    .clay-cluster{position:relative;height:250px;margin-top:14px}
+    .clay-node{position:absolute;border-radius:58% 42% 50% 50%/45% 55% 45% 55%;filter:blur(.5px)}
+    .liquid svg{width:100%;height:240px}
+    .hint{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:30;color:#9db0df;font-size:.9rem}
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+  <a class="back" href="../index.html">← V5 Options</a>
+  <div id="dots" class="hud"></div>
+  <div id="viewport">
+    <div id="camera">
+      <div id="world">
+        <section class="pane" data-pane x="600" y="520" z="1" r="-4">
+          <div class="k">Pane 01 / Soft Clay</div>
+          <h2>10,000 Days — Soft Clay Atlas</h2>
+          <p>This opening is now explicitly Soft Clay: pliable forms, organic motion, and texture-led transitions into the other panes.</p>
+          <div class="clay-cluster">
+            <div class="clay-node" data-clay="0" style="width:240px;height:180px;left:20px;top:22px;background:rgba(255,190,214,.42)"></div>
+            <div class="clay-node" data-clay="1" style="width:190px;height:150px;left:210px;top:14px;background:rgba(255,228,185,.38)"></div>
+            <div class="clay-node" data-clay="2" style="width:210px;height:165px;left:360px;top:38px;background:rgba(186,226,255,.34)"></div>
+            <div class="clay-node" data-clay="3" style="width:170px;height:140px;left:150px;top:112px;background:rgba(211,255,223,.34)"></div>
+            <div class="clay-node" data-clay="4" style="width:160px;height:130px;left:330px;top:132px;background:rgba(237,206,255,.32)"></div>
+            <div class="clay-node" data-clay="5" style="width:130px;height:110px;left:510px;top:110px;background:rgba(255,176,176,.28)"></div>
+          </div>
+        </section>
+
+        <section class="pane" data-pane x="1550" y="440" z="0.92" r="6">
+          <div class="k">Pane 02 / Timeline Beads</div>
+          <h2>Milestone String</h2>
+          <div style="position:relative;height:310px;margin-top:10px">
+            <div class="beadline"></div>
+            <div class="bead" style="top:14px"></div><div class="bead" style="top:70px"></div><div class="bead" style="top:126px"></div>
+            <div class="bead" style="top:182px"></div><div class="bead" style="top:238px"></div><div class="bead" style="top:294px"></div>
+          </div>
+          <p>Birthday → 10th → 18th → 25th → We First Met → Day 10,000</p>
+        </section>
+
+        <section class="pane" data-pane x="2570" y="820" z="1.08" r="-7">
+          <div class="k">Pane 03 / Dot Storm</div>
+          <h2>Density Burst</h2>
+          <p>Daily points become a storm cloud that thickens as we near Day 10,000.</p>
+        </section>
+
+        <section class="pane" data-pane x="2200" y="1700" z="0.88" r="8">
+          <div class="k">Pane 04 / Metro Tiles</div>
+          <h2>City Blocks of Time</h2>
+          <p>Milestones pulse through tile neighborhoods instead of static cards.</p>
+          <div class="grid">
+            <div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div>
+            <div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div>
+          </div>
+        </section>
+
+        <section class="pane liquid" data-pane x="1180" y="1880" z="1.14" r="-10">
+          <div class="k">Pane 05 / Liquid Chapters</div>
+          <h2>Relationship Wave</h2>
+          <svg viewBox="0 0 700 260"><path id="liquidPath" fill="rgba(133,255,240,.35)" d=""></path></svg>
+          <p>We First Met, Our First Date, and First Kiss become one flowing chapter.</p>
+        </section>
+
+        <section class="pane" data-pane x="520" y="1340" z="1.22" r="0">
+          <div class="k">Pane 06 / Final Zoom</div>
+          <h2>Day 10,000</h2>
+          <p>Everything resolves here with a close-up camera lock and smooth settle.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+  <div class="hint">Scroll / Trackpad / Arrow keys to move pane-to-pane</div>
+
+  <script>
+    const panes=[...document.querySelectorAll('[data-pane]')].map((el,i)=>({
+      el,
+      x:+el.getAttribute('x'),
+      y:+el.getAttribute('y'),
+      z:+el.getAttribute('z'),
+      r:+el.getAttribute('r'),
+      i
+    }));
+    const dots=document.getElementById('dots');
+    dots.innerHTML=panes.map((_,i)=>`<button class="dot" data-i="${i}" aria-label="Go to pane ${i+1}"></button>`).join('');
+    const dotEls=[...dots.querySelectorAll('.dot')];
+
+    let target=0;
+    let scrollBuffer=0;
+    const cam={x:panes[0].x,y:panes[0].y,z:panes[0].z,r:panes[0].r};
+    const camera=document.getElementById('camera');
+
+    function setTarget(i){target=Math.max(0,Math.min(panes.length-1,i));}
+    dotEls.forEach(d=>d.addEventListener('click',()=>setTarget(+d.dataset.i)));
+    addEventListener('keydown',e=>{
+      if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key==='PageDown'){setTarget(target+1);}
+      if(e.key==='ArrowLeft'||e.key==='ArrowUp'||e.key==='PageUp'){setTarget(target-1);}
+    });
+    addEventListener('wheel',e=>{
+      scrollBuffer+=e.deltaY;
+      if(scrollBuffer>90){setTarget(target+1);scrollBuffer=0;}
+      if(scrollBuffer<-90){setTarget(target-1);scrollBuffer=0;}
+    },{passive:true});
+
+    const c=document.getElementById('bgCanvas'),x=c.getContext('2d'),dpr=devicePixelRatio||1;
+    const pts=Array.from({length:380},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,v:.3+Math.random()*1.8}));
+    const clayNodes=[...document.querySelectorAll('[data-clay]')];
+    const beads=[...document.querySelectorAll('.bead')];
+    const tiles=[...document.querySelectorAll('.tile')];
+    function rs(){c.width=innerWidth*dpr;c.height=innerHeight*dpr;x.setTransform(dpr,0,0,dpr,0,0);} rs(); addEventListener('resize',rs);
+
+    function liquid(t){
+      const p=document.getElementById('liquidPath');
+      let d='';
+      for(let i=0;i<=70;i++){
+        const u=i/70,xx=u*700,yy=140+Math.sin(u*10+t)*40+Math.sin(u*26+t*.7)*16;
+        d+=(i?'L':'M')+xx.toFixed(2)+','+yy.toFixed(2);
+      }
+      d+='L700,260L0,260Z';
+      p.setAttribute('d',d);
+    }
+
+    function frame(t){
+      const goal=panes[target];
+      cam.x+=(goal.x-cam.x)*.08;
+      cam.y+=(goal.y-cam.y)*.08;
+      cam.z+=(goal.z-cam.z)*.08;
+      cam.r+=(goal.r-cam.r)*.08;
+      camera.style.transform=`translate(-50%,-50%) scale(${cam.z}) rotate(${cam.r}deg) translate(${-cam.x}px,${-cam.y}px)`;
+
+      dotEls.forEach((d,i)=>d.classList.toggle('active',i===target));
+      panes.forEach((p,i)=>{
+        const dist=Math.abs(i-target);
+        p.el.style.opacity=String(Math.max(.3,1-dist*.22));
+        p.el.style.transform=`scale(${Math.max(.88,1-dist*.06)})`;
+      });
+
+      const focus=target/(panes.length-1);
+      const clayFocus=Math.max(0,1-Math.abs(target-0)/2.2);
+
+      clayNodes.forEach((n,i)=>{
+        const wobble=Math.sin(t*.0012+i*1.3)*10*clayFocus;
+        const wobbleY=Math.cos(t*.001+i*1.7)*7*clayFocus;
+        const squash=1+Math.sin(t*.0014+i)*.06*clayFocus;
+        n.style.transform=`translate(${wobble}px,${wobbleY}px) scale(${squash})`;
+      });
+
+      beads.forEach((b,i)=>{
+        const pulse=1+Math.sin(t*.003+i*.7)*.14*(target===1?1:.35);
+        b.style.transform=`translateX(-50%) scale(${pulse})`;
+      });
+
+      tiles.forEach((tile,i)=>{
+        const tilePulse=.92+Math.abs(Math.sin(t*.002+i*.45))*(target===3?.45:.22);
+        tile.style.transform=`scale(${tilePulse})`;
+        tile.style.background=`hsla(${210+focus*140+(i%7)*8},80%,${58+Math.sin(t*.001+i)*10}%,.42)`;
+      });
+
+      x.fillStyle='rgba(5,7,13,.22)'; x.fillRect(0,0,innerWidth,innerHeight);
+      for(const p of pts){
+        p.x+=Math.sin(t*.00025+p.v)*(.4+focus*2.2);
+        p.y+=Math.cos(t*.00035+p.v)*(.4+focus*2.2);
+        if(p.x<0)p.x+=innerWidth; if(p.x>innerWidth)p.x-=innerWidth;
+        if(p.y<0)p.y+=innerHeight; if(p.y>innerHeight)p.y-=innerHeight;
+        x.fillStyle=`hsla(${190+focus*140+clayFocus*20},90%,75%,.68)`;
+        x.fillRect(p.x,p.y,1.5+p.v,1.5+p.v);
+      }
+      liquid(t*.0022);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

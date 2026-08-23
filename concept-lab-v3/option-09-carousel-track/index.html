@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V3-09 Carousel Track</title><link rel="stylesheet" href="../shared-v3.css"><style>body{background:#0a0a0d}.intro{min-height:70vh;display:grid;align-content:end;padding:8vh 8vw}.intro h1{font-size:clamp(2rem,7vw,4.6rem);margin:.45rem 0}.intro p{color:#c6c9d7}.track{height:100vh;overflow-x:auto;white-space:nowrap;scroll-snap-type:x mandatory}.slide{display:inline-grid;vertical-align:top;width:80vw;max-width:760px;height:78vh;margin:11vh 10vw 11vh 0;scroll-snap-align:center;background:rgba(20,20,30,.64);border:1px solid rgba(200,206,255,.23);border-radius:16px;padding:24px;align-content:center}h2{margin:0 0 .5rem;font-size:clamp(1.4rem,4vw,2.4rem)}a{color:#c7d4ff}</style></head><body>
+<div id="universe"><div id="world"><svg id="pathSvg" viewBox="0 0 2400 1600"><path id="pathLine" fill="none" stroke="rgba(180,190,255,.3)" stroke-width="20"/><path id="pathLine2" fill="none" stroke="rgba(235,240,255,.6)" stroke-width="7"/></svg></div></div>
+<div class="overlay">
+  <section class="intro" data-focus-day="1" data-zoom="1.04"><div><small>Option 09 / Carousel Track</small><h1>Swipe Through Milestone Stations</h1><p>Horizontal slides drive focus and zoom into milestones, creating a cinematic station-to-station ride.</p></div></section>
+  <div class="track">
+    <article class="slide" data-focus-day="3652" data-zoom="1.15"><h2>10th Birthday Station</h2><p>First anchor in the carousel timeline.</p></article>
+    <article class="slide" data-focus-day="6576" data-zoom="1.28"><h2>18th Birthday Station</h2><p>The carousel reaches adulthood marker.</p></article>
+    <article class="slide" data-focus-day="9639" data-zoom="1.4"><h2>We First Met Station</h2><p>The world model pivots here.</p></article>
+    <article class="slide" data-focus-day="9675" data-zoom="1.48"><h2>Our First Date Station</h2><p>Heartline appears.</p></article>
+    <article class="slide" data-focus-day="10000" data-zoom="1.62"><h2>Day 10,000 Station</h2><p>Terminal station.<br><a href="../index.html">← Back</a></p></article>
+  </div>
+</div>
+<aside id="milestoneDock" class="milestone-dock"></aside><div class="legend-mini">Horizontal Carousel + Dynamic Zoom</div><div id="tip" class="tip"></div>
+<script src="../milestones-demo.js"></script><script>window.V3_CFG={layout:'orbit',initialDay:1,zoom:1.04};</script><script src="../shared-v3.js"></script></body></html>

@@ -1,0 +1,30 @@
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Inter,system-ui;background:#060913;color:#edf2ff}
+#universe{position:fixed;inset:0;z-index:-2;overflow:hidden}
+#world{position:absolute;left:0;top:0;width:2400px;height:1600px;transform-origin:0 0}
+#pathSvg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.3);transform:translate(-50%,-50%);cursor:pointer}
+.node.m{width:18px;height:18px}
+.node .pulse{position:absolute;inset:-8px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),rgba(255,255,255,0));opacity:.45}
+.node.active{box-shadow:0 0 0 2px #fff,0 0 20px rgba(255,255,255,.45)}
+.overlay{position:relative;z-index:2}
+.milestone-dock{position:fixed;right:14px;top:14px;max-height:85vh;overflow:auto;background:rgba(8,12,22,.65);border:1px solid rgba(170,196,248,.26);border-radius:12px;padding:8px;backdrop-filter:blur(8px);width:min(290px,78vw)}
+.milestone-dock button{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 6px;border:1px solid rgba(170,196,248,.18);background:rgba(255,255,255,.03);color:#eff3ff;border-radius:8px;padding:7px;cursor:pointer;text-align:left}
+.milestone-dock button.on{border-color:#a9c9ff;background:rgba(169,201,255,.14)}
+.milestone-dock .i{width:16px;height:16px}.milestone-dock .i svg{width:100%;height:100%}
+.milestone-dock .tx{font-size:12px;line-height:1.2}.milestone-dock .tx b{display:block;font-size:12px}
+.legend-mini{position:fixed;left:14px;bottom:14px;font-size:12px;color:#b9c7ea;background:rgba(8,12,22,.6);padding:7px 10px;border:1px solid rgba(170,196,248,.2);border-radius:10px}
+.tip{position:fixed;z-index:30;pointer-events:none;background:rgba(5,8,14,.94);border:1px solid rgba(170,196,247,.35);padding:.52rem .65rem;border-radius:10px;opacity:0;transform:translateY(5px);transition:.14s}
+.tip.show{opacity:1;transform:translateY(0)}
+.tip .i{width:16px;height:16px;display:inline-block;vertical-align:-3px;margin-right:6px}.tip .i svg{width:100%;height:100%}
+.tip .sm{font-size:12px;color:#c8d6f8}
+.h-shell{height:100vh;overflow:auto;white-space:nowrap;scroll-snap-type:x mandatory}
+.h-panel{display:inline-grid;vertical-align:top;white-space:normal;width:100vw;height:100vh;align-content:center;padding:10vh 8vw;scroll-snap-align:start}
+.v-panel{min-height:100vh;display:grid;align-content:center;padding:10vh 8vw}
+.card{max-width:700px;background:rgba(7,12,22,.56);border:1px solid rgba(170,196,248,.24);backdrop-filter:blur(8px);padding:18px;border-radius:14px}
+.card h1{margin:.45rem 0;font-size:clamp(2rem,6.8vw,5rem);line-height:.92}
+.card h2{margin:0 0 .45rem;font-size:clamp(1.4rem,4vw,2.5rem)}
+.card p{margin:0;color:#bfd0f2;line-height:1.6}
+.card small{letter-spacing:.08em;text-transform:uppercase;color:#9eb3e4}
+.pill{display:inline-block;margin-top:.8rem;padding:.35rem .6rem;border:1px solid rgba(170,196,248,.32);border-radius:999px;font-size:.72rem;color:#a8d4ff}
+a{color:#a8ddff}

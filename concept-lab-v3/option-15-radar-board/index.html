@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V3-15 Radar Board</title><link rel="stylesheet" href="../shared-v3.css"><style>body{background:#031017}.board{min-height:100vh;display:grid;grid-template-columns:repeat(12,1fr);gap:12px;padding:8vh 5vw 14vh}.panel{border:1px solid rgba(130,225,255,.24);background:rgba(3,22,31,.7);border-radius:12px;padding:16px;display:grid;align-content:space-between}.panel.big{grid-column:span 8;min-height:38vh}.panel.small{grid-column:span 4;min-height:38vh}.panel h2{margin:0;font-size:clamp(1.2rem,3vw,2.2rem)}.panel p{margin:.6rem 0 0;color:#abd3df}.banner{grid-column:1/-1;padding-bottom:1rem}.banner h1{font-size:clamp(2rem,6vw,4.6rem);margin:.2rem 0}.banner p{margin:0;color:#9cc3ce}a{color:#8ce8ff}</style></head><body>
+<div id="universe"><div id="world"><svg id="pathSvg" viewBox="0 0 2400 1600"><path id="pathLine" fill="none" stroke="rgba(111,220,255,.28)" stroke-width="18"/><path id="pathLine2" fill="none" stroke="rgba(210,244,255,.64)" stroke-width="7"/></svg></div></div>
+<main class="overlay board">
+  <header class="banner" data-focus-day="1" data-zoom="1.04"><small>Option 15 / Radar Board</small><h1>Milestone Radar Board</h1><p>A command-board layout where each panel is an active radar zone in the timeline field.</p></header>
+  <article class="panel big" data-focus-day="3652" data-zoom="1.15"><h2>10th Birthday Zone</h2><p>Development baseline.</p></article>
+  <article class="panel small" data-focus-day="6576" data-zoom="1.28"><h2>18th Birthday Zone</h2><p>Transition event.</p></article>
+  <article class="panel small" data-focus-day="9132" data-zoom="1.34"><h2>25th Birthday Zone</h2><p>Approach trajectory.</p></article>
+  <article class="panel big" data-focus-day="9639" data-zoom="1.46"><h2>We First Met Zone</h2><p>High-signal event.</p></article>
+  <article class="panel big" data-focus-day="10000" data-zoom="1.64"><h2>Day 10,000 Zone</h2><p>Current radar lock.<br><a href="../index.html">← Back</a></p></article>
+</main>
+<aside id="milestoneDock" class="milestone-dock"></aside><div class="legend-mini">Radar Panels + Focus Zones</div><div id="tip" class="tip"></div>
+<script src="../milestones-demo.js"></script><script>window.V3_CFG={layout:'lattice',initialDay:1,zoom:1.04};</script><script src="../shared-v3.js"></script></body></html>
