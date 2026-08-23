@@ -3,17 +3,16 @@
 ## Overview
 
 An interactive birthday card website for Emily to celebrate her 10,000th day of life.
-The site is built as a single-page cinematic archive experience with layered motion,
-custom iconography, interactive milestone cards, and a 10,000-day chrono ribbon machine.
-The latest design direction uses a high-contrast systems-interface aesthetic inspired by Edolus.
+The site is built as a single-page experience with a pastel blue / soft romantic aesthetic,
+milestone tooltips, and a 10,000-dot visual grid.
 
 ## Key facts
 
 - Emily's birthday: April 10, 1999
 - Day 1 = birthday
 - Day 10,000: August 25, 2026
-- Site style: modern, immersive, editorial, premium
-- Primary colours: deep midnight, electric cyan, violet, rose, soft gold, mint
+- Site style: modern, minimal, romantic, cute
+- Primary colours: pastel blues, soft lavender, blush, cream
 - Footer sign-off: "With all my love, Adhish"
 
 ## Milestones
@@ -30,17 +29,10 @@ The latest design direction uses a high-contrast systems-interface aesthetic ins
 - [x] HTML structure
 - [x] CSS styling
 - [x] Milestone config
-- [x] Canvas-based 10,000-day chrono ribbon machine
+- [x] Canvas-based 10,000-dot grid
 - [x] Load animation
 - [x] Hover/tap tooltips
 - [x] Responsive layout
-- [x] Native browser scrolling (Lenis removed)
-- [x] GSAP reveal and split-text animations
-- [x] Vanta NET hero background
-- [x] React Bits-inspired spotlight cards + dock-like interactive nav
-- [x] Non-linear day dial, era jumps, random journey controls, and milestone focus API
-- [x] Milestone cards + tooltip-linked focus interactions
-- [x] Custom SVG milestone icon set (non-emoji)
 - [x] GitHub push
 
 ## Future work
@@ -57,7 +49,3 @@ The latest design direction uses a high-contrast systems-interface aesthetic ins
 - Branch: `main`
 - Folder: `/ (root)`
 
-## Dev environment rule
-
-- Always use isolated, project-scoped environments for any package/tool installs.
-- Never install project tooling globally on the machine.
